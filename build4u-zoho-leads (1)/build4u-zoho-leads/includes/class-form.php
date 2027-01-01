@@ -50,6 +50,7 @@ class B4LZ_Form {
 			return;
 		}
 		self::$assets_enqueued = true;
+		b4lz_enqueue_fonts();
 		wp_register_style( 'b4lz-lead-form', B4LZ_URL . 'assets/css/b4lz-lead-form.css', array(), B4LZ_VERSION );
 		wp_enqueue_style( 'b4lz-lead-form' );
 		// reCAPTCHA first so window.grecaptcha exists for the v3 execute() flow.

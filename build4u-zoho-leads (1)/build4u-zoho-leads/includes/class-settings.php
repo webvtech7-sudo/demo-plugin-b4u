@@ -462,6 +462,7 @@ class B4LZ_Settings {
 		if ( ! $is_settings && ! $is_leads ) {
 			return;
 		}
+		b4lz_enqueue_fonts();
 		wp_register_style( 'b4lz-admin', B4LZ_URL . 'assets/css/b4lz-admin.css', array(), B4LZ_VERSION );
 		wp_enqueue_style( 'b4lz-admin' );
 		wp_register_script( 'b4lz-admin', B4LZ_URL . 'assets/js/b4lz-admin.js', array(), B4LZ_VERSION, true );
