@@ -1,9 +1,5 @@
 /* Build4U Zoho Leads — wp-admin styles (settings + leads list). */
 
-.b4lz-admin {
-	font-family: "Inter", serif;
-}
-
 .b4lz-admin .b4lz-lead-copy {
 	max-width: 900px;
 	font-size: 14px;
@@ -15,7 +11,7 @@
 
 .b4lz-copy-status {
 	margin-left: 8px;
-	color: #007BFF;
+	color: #00708f;
 	font-weight: 600;
 }
 
@@ -84,7 +80,7 @@
 
 .b4lz-pill--ok {
 	background: #e7f6fc;
-	color: #007BFF;
+	color: #00708f;
 }
 
 .b4lz-pill--warn {
@@ -107,7 +103,7 @@
 }
 
 .b4lz-ajax-status.is-success {
-	color: #007BFF;
+	color: #00708f;
 }
 
 .b4lz-mapping-table {
@@ -133,7 +129,7 @@
 .b4lz-admin .b4lz-lead-copy {
 	background: #fff;
 	border: 1px solid #dcdcde;
-	border-left: 4px solid #007BFF;
+	border-left: 4px solid #0096c7;
 	border-radius: 12px;
 	padding: 14px 18px;
 	max-width: 1100px;
@@ -176,7 +172,7 @@
 }
 
 .b4lz-setup-steps li.is-done {
-	border-left-color: #007BFF;
+	border-left-color: #0096c7;
 }
 
 .b4lz-setup-steps strong {
@@ -199,15 +195,14 @@
 }
 
 .b4lz-setup-steps li.is-done .b4lz-setup-marker {
-	background: #007BFF;
+	background: #0096c7;
 	color: #fff;
 }
 
 /* Section titles get a brand accent; descriptions sit under them. */
 .b4lz-admin .b4lz-section-title {
-	font-family: "IBM Plex Serif", serif;
 	border-top: 0;
-	border-left: 4px solid #007BFF;
+	border-left: 4px solid #0096c7;
 	padding: 4px 0 4px 14px;
 	font-size: 20px;
 }
@@ -218,20 +213,16 @@
 	max-width: 1100px;
 }
 
-.b4lz-admin h1 {
-	font-family: "IBM Plex Serif", serif;
-}
-
 /* Brand-coloured primary action (Save Changes). */
 .b4lz-admin .button-primary {
-	background: #007BFF;
-	border-color: #007BFF;
+	background: #0096c7;
+	border-color: #00708f;
 }
 
 .b4lz-admin .button-primary:hover,
 .b4lz-admin .button-primary:focus {
-	background: #007BFF;
-	border-color: #007BFF;
+	background: #00708f;
+	border-color: #005f78;
 }
 
 /* Mapping table as a clean card with a header tint. */
@@ -256,7 +247,7 @@
 
 /* Leads list summary strip. */
 .b4lz-leads-summary {
-	border-left-color: #007BFF;
+	border-left-color: #0096c7;
 	font-size: 13.5px;
 }
 /* Build4U Zoho Leads — one-click connection panel.
