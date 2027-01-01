@@ -1,0 +1,492 @@
+/*
+ * Build4U Zoho Leads — frontend form styles (premium flat design).
+ *
+ * Design language: clean surfaces, hairline borders, one soft outer shadow.
+ * No gradients on fields/cards, no inset shadows, no stacked shadows.
+ * Fully self-contained: scoped under .bzldf-wrap, no theme CSS required.
+ */
+
+.bzldf-wrap {
+	--bzldf-navy: #0b1626;
+	--bzldf-ink: #1d2b3d;
+	--bzldf-blue: #0096c7;
+	--bzldf-blue-deep: #00708f;
+	--bzldf-muted: #64748b;
+	--bzldf-line: #d9e2ee;
+	--bzldf-line-soft: #e4ecf5;
+	--bzldf-tint: #f2f8fc;
+	--bzldf-ease: cubic-bezier(.22, 1, .36, 1);
+	box-sizing: border-box;
+	font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	color: var(--bzldf-ink);
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+.bzldf-wrap *,
+.bzldf-wrap *::before,
+.bzldf-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* ---------- Card ---------- */
+.bzldf-card {
+	min-width: 0;
+	background: #ffffff;
+	border: 1px solid var(--bzldf-line-soft);
+	border-radius: 16px;
+	padding: clamp(26px, 3.4vw, 40px);
+	box-shadow: 0 24px 50px -32px rgba(11, 22, 38, .22);
+}
+
+.bzldf-title {
+	font-size: 25px;
+	line-height: 1.25;
+	margin: 0 0 8px;
+	color: var(--bzldf-navy);
+	font-weight: 700;
+	letter-spacing: -.02em;
+}
+
+.bzldf-intro {
+	color: var(--bzldf-muted);
+	font-size: 15px;
+	margin: 0 0 26px;
+}
+
+/* ---------- Layout & labels ---------- */
+.bzldf-form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px 18px;
+	margin: 0;
+}
+
+.bzldf-field {
+	display: grid;
+	gap: 8px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.bzldf-field--wide {
+	grid-column: 1 / -1;
+}
+
+.bzldf-field label,
+.bzldf-label {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--bzldf-navy);
+	letter-spacing: .01em;
+}
+
+.bzldf-field label i,
+.bzldf-label i {
+	color: var(--bzldf-blue);
+	font-style: normal;
+}
+
+/*
+ * ---------- Text controls: flat, bordered, NO inner/inset shadow ----------
+ * Theme-leak shield: some themes style EVERY input/textarea globally (e.g.
+ * `.rd :is(input, textarea, select)` with an inset shadow). Our uniquely
+ * named classes, wrap-scoped element selectors and the explicit
+ * `box-shadow: none !important` below guarantee ONLY this plugin's CSS
+ * applies inside the form — no theme shadow, background or border can leak in.
+ */
+.bzldf-wrap input.bzldf-control,
+.bzldf-wrap textarea.bzldf-control {
+	width: 100%;
+	min-width: 0;
+	border: 1px solid var(--bzldf-line);
+	border-radius: 12px;
+	padding: 13px 15px;
+	font: inherit;
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--bzldf-ink);
+	background: #fcfdff;
+	box-shadow: none !important;
+	transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.bzldf-wrap textarea.bzldf-control {
+	min-height: 128px;
+	resize: vertical;
+}
+
+.bzldf-wrap .bzldf-control::placeholder {
+	color: #8fa1b5;
+}
+
+.bzldf-wrap .bzldf-control:hover {
+	border-color: #c3d2e3;
+}
+
+.bzldf-wrap .bzldf-control:focus {
+	outline: none;
+	background: #ffffff;
+	border-color: var(--bzldf-blue);
+	box-shadow: 0 0 0 4px rgba(0, 150, 199, .14) !important;
+}
+
+.bzldf-wrap .bzldf-control[aria-invalid="true"] {
+	border-color: #e57373;
+	box-shadow: 0 0 0 4px rgba(211, 47, 47, .10) !important;
+}
+
+.bzldf-field-error {
+	font-size: 13px;
+	font-weight: 500;
+	color: #c22f2f;
+	line-height: 1.45;
+	margin-top: 2px;
+}
+
+/* ---------- Services: premium selectable cards ---------- */
+.b4lzsvc-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 6px 14px;
+}
+
+.b4lzsvc-meta {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.b4lzsvc-hint {
+	font-size: 12.5px;
+	font-weight: 500;
+	color: var(--bzldf-muted);
+}
+
+.b4lzsvc-count {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .02em;
+	color: var(--bzldf-muted);
+	background: transparent;
+	border-radius: 999px;
+	padding: 2px 9px;
+	transition: background .18s ease, color .18s ease;
+}
+
+.b4lzsvc-wrap.b4lzsvc-has-selection .b4lzsvc-count {
+	color: var(--bzldf-blue-deep);
+	background: var(--bzldf-tint);
+}
+
+.b4lzsvc-wrap.b4lzsvc-is-invalid .b4lzsvc-count {
+	color: #c22f2f;
+	background: #fdf0f0;
+}
+
+.b4lzsvc-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+	gap: 12px;
+}
+
+.b4lzsvc-option {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 68px;
+	padding: 14px 16px;
+	border: 1px solid var(--bzldf-line);
+	border-radius: 14px;
+	background: #ffffff;
+	color: var(--bzldf-ink);
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.b4lzsvc-option:hover {
+	border-color: #a9c6dc;
+	background: #fbfdff;
+}
+
+.b4lzsvc-option:active {
+	transform: scale(.995);
+}
+
+/*
+ * Visible tick checkbox (real <input>, so keyboard/screen-reader/touch all work).
+ * appearance:none removes only the native rendering; we draw our own box + tick.
+ * Two clearly different states:
+ *   UNSELECTED — white box, soft grey-blue border, tick hidden.
+ *   SELECTED   — light-blue tint box, strong blue border, BLUE tick.
+ * Wrap-scoped element selectors + the box-shadow reset shield this input from
+ * theme rules that restyle every <input> (inset shadows, dark backgrounds).
+ */
+.bzldf-wrap input.b4lzsvc-checkbox {
+	-webkit-appearance: none;
+	appearance: none;
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: 26px;
+	height: 26px;
+	margin: 0;
+	padding: 0;
+	border: 1.8px solid #b7c8da;
+	border-radius: 8px;
+	background: #ffffff;
+	box-shadow: none !important;
+	cursor: pointer;
+	position: relative;
+	transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.bzldf-wrap .b4lzsvc-checkbox::after {
+	content: "";
+	width: 12px;
+	height: 7px;
+	margin-top: -3px;
+	border-left: 2.8px solid var(--bzldf-blue);
+	border-bottom: 2.8px solid var(--bzldf-blue);
+	transform: rotate(-45deg) scale(0);
+	transition: transform .18s var(--bzldf-ease);
+}
+
+.bzldf-wrap input.b4lzsvc-checkbox:checked {
+	background: #e8f6fd;
+	border: 2.2px solid var(--bzldf-blue);
+}
+
+.bzldf-wrap input.b4lzsvc-checkbox:checked::after {
+	transform: rotate(-45deg) scale(1);
+}
+
+.bzldf-wrap input.b4lzsvc-checkbox:hover {
+	border-color: var(--bzldf-blue);
+}
+
+.bzldf-wrap input.b4lzsvc-checkbox:focus-visible {
+	outline: none;
+	border-color: var(--bzldf-blue);
+	box-shadow: 0 0 0 4px rgba(0, 150, 199, .20) !important;
+}
+
+.b4lzsvc-option:focus-within {
+	border-color: var(--bzldf-blue);
+	box-shadow: 0 0 0 4px rgba(0, 150, 199, .12);
+}
+
+.b4lzsvc-icon {
+	flex: 0 0 auto;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 11px;
+	background: var(--bzldf-tint);
+	color: var(--bzldf-blue-deep);
+	transition: background .18s ease, color .18s ease;
+}
+
+.b4lzsvc-icon svg {
+	display: block;
+}
+
+.b4lzsvc-text {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.b4lzsvc-name {
+	font-size: 14.5px;
+	font-weight: 650;
+	line-height: 1.35;
+	color: var(--bzldf-navy);
+	letter-spacing: -.005em;
+}
+
+.b4lzsvc-desc {
+	font-size: 12px;
+	font-weight: 450;
+	line-height: 1.4;
+	color: var(--bzldf-muted);
+}
+
+.b4lzsvc-option.b4lzsvc-is-selected,
+.b4lzsvc-option:has(input:checked) {
+	border-color: var(--bzldf-blue);
+	background: var(--bzldf-tint);
+	box-shadow: 0 8px 20px -14px rgba(0, 112, 143, .35);
+}
+
+.b4lzsvc-option.b4lzsvc-is-selected .b4lzsvc-icon,
+.b4lzsvc-option:has(input:checked) .b4lzsvc-icon {
+	background: var(--bzldf-blue);
+	color: #ffffff;
+}
+
+.b4lzsvc-wrap.b4lzsvc-is-invalid .b4lzsvc-option {
+	border-color: #efc4c4;
+}
+
+/* ---------- reCAPTCHA / submit / status ---------- */
+.bzldf-recaptcha-note {
+	margin: 0;
+	font-size: 13px;
+	color: var(--bzldf-muted);
+	line-height: 1.5;
+}
+
+.bzldf-submit {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	margin-top: 6px;
+}
+
+.bzldf-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 54px;
+	padding: 0 28px;
+	border: 0;
+	border-radius: 12px;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 650;
+	letter-spacing: .005em;
+	line-height: 1.2;
+	color: #ffffff;
+	background: linear-gradient(135deg, #0096c7 0%, #00708f 100%);
+	box-shadow: 0 12px 24px -14px rgba(0, 112, 143, .55);
+	cursor: pointer;
+	white-space: normal;
+	transition: transform .2s var(--bzldf-ease), box-shadow .2s ease, opacity .2s ease, filter .2s ease;
+}
+
+.bzldf-btn:hover:not(:disabled) {
+	transform: translateY(-1px);
+	filter: brightness(1.04);
+	box-shadow: 0 16px 30px -16px rgba(0, 112, 143, .6);
+}
+
+.bzldf-btn:active:not(:disabled) {
+	transform: translateY(0);
+}
+
+.bzldf-btn:disabled {
+	opacity: .6;
+	cursor: wait;
+}
+
+.bzldf-btn svg {
+	width: 18px;
+	height: 18px;
+	flex: 0 0 auto;
+	transition: transform .25s var(--bzldf-ease);
+}
+
+.bzldf-btn:hover:not(:disabled) svg {
+	transform: translateX(3px);
+}
+
+.bzldf-btn:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 4px rgba(0, 150, 199, .22), 0 12px 24px -14px rgba(0, 112, 143, .55);
+}
+
+.bzldf-status {
+	margin: 0 0 20px;
+	padding: 14px 18px;
+	border-radius: 12px;
+	border: 1px solid transparent;
+	font-size: 15px;
+	font-weight: 550;
+	line-height: 1.55;
+}
+
+.bzldf-status[hidden] {
+	display: none;
+}
+
+.bzldf-status.bzldf-is-success {
+	background: #eef8fc;
+	border-color: #bfe2f0;
+	color: var(--bzldf-blue-deep);
+}
+
+.bzldf-status.bzldf-is-error {
+	background: #fdf1f1;
+	border-color: #f2c6c6;
+	color: #b42318;
+}
+
+/* Honeypot: off-screen (not display:none) so naive bots still fill it. */
+.bzldf-wrap .bzldf-hp {
+	position: absolute;
+	left: -9999px;
+	top: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	box-shadow: none !important;
+	background: transparent;
+	border: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+	.bzldf-form {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.bzldf-btn {
+		width: 100%;
+	}
+
+	/* Avoid iOS Safari auto-zoom on focus. */
+	.bzldf-control {
+		font-size: 16px;
+	}
+}
+
+@media (max-width: 560px) {
+	.b4lzsvc-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.b4lzsvc-option {
+		min-height: 62px;
+		padding: 12px 14px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.b4lzsvc-option,
+	.b4lzsvc-checkbox,
+	.b4lzsvc-icon,
+	.bzldf-btn,
+	.bzldf-control {
+		transition: none;
+	}
+
+	.b4lzsvc-option:active,
+	.bzldf-btn:hover:not(:disabled) {
+		transform: none;
+	}
+}
