@@ -9,8 +9,8 @@
 .bzldf-wrap {
 	--bzldf-navy: #0b1626;
 	--bzldf-ink: #1d2b3d;
-	--bzldf-blue: #0096c7;
-	--bzldf-blue-deep: #00708f;
+	--bzldf-blue: #007BFF;
+	--bzldf-blue-deep: #007BFF;
 	--bzldf-muted: #64748b;
 	--bzldf-line: #d9e2ee;
 	--bzldf-line-soft: #e4ecf5;
@@ -41,6 +41,7 @@
 }
 
 .bzldf-title {
+	font-family: "IBM Plex Serif", Georgia, "Times New Roman", serif;
 	font-size: 25px;
 	line-height: 1.25;
 	margin: 0 0 8px;
@@ -131,7 +132,7 @@
 	outline: none;
 	background: #ffffff;
 	border-color: var(--bzldf-blue);
-	box-shadow: 0 0 0 4px rgba(0, 150, 199, .14) !important;
+	box-shadow: 0 0 0 4px rgba(0, 123, 255, .14) !important;
 }
 
 .bzldf-wrap .bzldf-control[aria-invalid="true"] {
@@ -276,12 +277,12 @@
 .bzldf-wrap input.b4lzsvc-checkbox:focus-visible {
 	outline: none;
 	border-color: var(--bzldf-blue);
-	box-shadow: 0 0 0 4px rgba(0, 150, 199, .20) !important;
+	box-shadow: 0 0 0 4px rgba(0, 123, 255, .20) !important;
 }
 
 .b4lzsvc-option:focus-within {
 	border-color: var(--bzldf-blue);
-	box-shadow: 0 0 0 4px rgba(0, 150, 199, .12);
+	box-shadow: 0 0 0 4px rgba(0, 123, 255, .12);
 }
 
 .b4lzsvc-icon {
@@ -327,7 +328,7 @@
 .b4lzsvc-option:has(input:checked) {
 	border-color: var(--bzldf-blue);
 	background: var(--bzldf-tint);
-	box-shadow: 0 8px 20px -14px rgba(0, 112, 143, .35);
+	box-shadow: 0 8px 20px -14px rgba(0, 123, 255, .35);
 }
 
 .b4lzsvc-option.b4lzsvc-is-selected .b4lzsvc-icon,
@@ -372,8 +373,8 @@
 	letter-spacing: .005em;
 	line-height: 1.2;
 	color: #ffffff;
-	background: linear-gradient(135deg, #0096c7 0%, #00708f 100%);
-	box-shadow: 0 12px 24px -14px rgba(0, 112, 143, .55);
+	background: linear-gradient(135deg, #007BFF 0%, #007BFF 100%);
+	box-shadow: 0 12px 24px -14px rgba(0, 123, 255, .55);
 	cursor: pointer;
 	white-space: normal;
 	transition: transform .2s var(--bzldf-ease), box-shadow .2s ease, opacity .2s ease, filter .2s ease;
@@ -382,7 +383,7 @@
 .bzldf-btn:hover:not(:disabled) {
 	transform: translateY(-1px);
 	filter: brightness(1.04);
-	box-shadow: 0 16px 30px -16px rgba(0, 112, 143, .6);
+	box-shadow: 0 16px 30px -16px rgba(0, 123, 255, .6);
 }
 
 .bzldf-btn:active:not(:disabled) {
@@ -407,7 +408,7 @@
 
 .bzldf-btn:focus-visible {
 	outline: none;
-	box-shadow: 0 0 0 4px rgba(0, 150, 199, .22), 0 12px 24px -14px rgba(0, 112, 143, .55);
+	box-shadow: 0 0 0 4px rgba(0, 123, 255, .22), 0 12px 24px -14px rgba(0, 123, 255, .55);
 }
 
 .bzldf-status {

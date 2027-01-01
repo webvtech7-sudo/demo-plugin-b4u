@@ -29,6 +29,19 @@ require_once B4LZ_DIR . 'includes/class-zoho-connect.php';
 require_once B4LZ_DIR . 'includes/class-form.php';
 
 /**
+ * Enqueue the plugin's brand fonts: IBM Plex Serif for headings, Inter for body text.
+ * If the font CDN is unreachable the CSS font stack falls back to system fonts.
+ */
+function b4lz_enqueue_fonts() {
+	wp_enqueue_style(
+		'b4lz-fonts',
+		'https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap',
+		array(),
+		null
+	);
+}
+
+/**
  * Plugin activation: store defaults, schedule the Zoho retry cron, flush rewrites.
  */
 function b4lz_activate() {
